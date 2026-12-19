@@ -1,0 +1,20 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "authenticate": {
+        "title": "Bold Account",
+        "type": "oauth_url",
+        "description": "Sign in with your Bold account; tokens are stored encrypted on the hub and refreshed automatically."
+      },
+      "showControllerAsLock": {
+        "title": "Show Bold Connect as Lock",
+        "type": "boolean",
+        "default": false,
+        "advanced": true,
+        "description": "Show the Bold Connect hub as a lock instead of a switch."
+      }
+    },
+    "required": []
+  }
+}

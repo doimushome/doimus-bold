@@ -1,0 +1,30 @@
+{
+  "name": "doimus-bold",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Bold Smart Locks",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "host": "shared",
+    "oauth": {
+      "authorization_url": "https://auth.boldsmartlock.com/authorize",
+      "token_url": "https://api.boldsmartlock.com/v2/oauth/token",
+      "client_id": "ZeppOSBoldGate",
+      "client_secret_env": "BOLD_CLIENT_SECRET",
+      "redirect_uri": "https://doimus.com/callback",
+      "scopes": [
+        "read",
+        "activate"
+      ]
+    }
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-bold.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-bold/issues",
+  "homepage": "https://github.com/doimushome/doimus-bold#readme"
+}
