@@ -11,7 +11,7 @@
     "oauth": {
       "authorization_url": "https://auth.boldsmartlock.com/authorize",
       "token_url": "https://api.boldsmartlock.com/v2/oauth/token",
-      "client_id": "ZeppOSBoldGate",
+      "client_id": "",
       "client_secret_env": "BOLD_CLIENT_SECRET",
       "redirect_uri": "https://doimus.com/callback",
       "scopes": [

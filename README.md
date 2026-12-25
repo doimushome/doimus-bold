@@ -6,7 +6,7 @@ Doimus native plugin for Bold Smart Locks. A Bold Connect hub is required.
 
 1. Install via hub: `POST /api/v1/plugins/install` with `"package": "doimushome/doimus-bold", "source": "github", "native": true`
 2. Requires a Bold Connect hub and a Bold account.
-3. Set `BOLD_CLIENT_SECRET` env var on the hub.
+3. Requires the Doimus Bold OAuth client (`client_id` in `package.json`). When the issued client has a secret, set `BOLD_CLIENT_SECRET` on the hub.
 
 ## Config
 
