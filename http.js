@@ -10,21 +10,13 @@
 
 const http = require("node:http");
 const https = require("node:https");
+const { buffer } = require("node:stream/consumers");
 
 const MAX_REDIRECTS = 5;
 
-function collect(res) {
-  return new Promise((resolve, reject) => {
-    const chunks = [];
-    res.on("data", (chunk) => chunks.push(chunk));
-    res.on("end", () => resolve(Buffer.concat(chunks)));
-    res.on("error", reject);
-  });
-}
-
 function toResponse(res) {
   return {
-    json: () => collect(res).then((buf) => JSON.parse(buf.toString("utf8"))),
+    json: () => buffer(res).then((buf) => JSON.parse(buf.toString("utf8"))),
   };
 }
 

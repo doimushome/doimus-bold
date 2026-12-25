@@ -126,6 +126,16 @@ async function syncDevices(cfg, api) {
   }
 }
 
+function activateThen(state, onActivated) {
+  activate(state.device.id)
+    .then((ok) => {
+      if (ok) onActivated();
+    })
+    .catch((error) => {
+      log("error", "Activation failed: " + error.message);
+    });
+}
+
 module.exports = {
   start(cfg, api) {
     savedApi = api;
@@ -138,40 +148,26 @@ module.exports = {
 
       if (isSwitch) {
         if (key === "on" && value) {
-          activate(state.device.id)
-            .then((ok) => {
-              if (ok) {
-                api.updateDeviceState(deviceId, { on: true });
-                setTimeout(
-                  () => api.updateDeviceState(deviceId, { on: false }),
-                  state.device.settings.activationTime * 1000,
-                );
-              }
-            })
-            .catch((error) => {
-              log("error", "Activation failed: " + error.message);
-            });
+          activateThen(state, () => {
+            api.updateDeviceState(deviceId, { on: true });
+            setTimeout(
+              () => api.updateDeviceState(deviceId, { on: false }),
+              state.device.settings.activationTime * 1000,
+            );
+          });
         }
-      } else {
-        if (key === "locked") {
-          if (!value) {
-            activate(state.device.id)
-              .then((ok) => {
-                if (ok) {
-                  if (state.timer) clearTimeout(state.timer);
-                  state.timer = setTimeout(() => {
-                    api.updateDeviceState(deviceId, { locked: true, active: false });
-                  }, state.device.settings.activationTime * 1000);
-                  api.updateDeviceState(deviceId, { locked: false, active: true });
-                }
-              })
-              .catch((error) => {
-                log("error", "Activation failed: " + error.message);
-              });
-          } else {
+      } else if (key === "locked") {
+        if (!value) {
+          activateThen(state, () => {
             if (state.timer) clearTimeout(state.timer);
-            api.updateDeviceState(deviceId, { locked: true, active: false });
-          }
+            state.timer = setTimeout(() => {
+              api.updateDeviceState(deviceId, { locked: true, active: false });
+            }, state.device.settings.activationTime * 1000);
+            api.updateDeviceState(deviceId, { locked: false, active: true });
+          });
+        } else {
+          if (state.timer) clearTimeout(state.timer);
+          api.updateDeviceState(deviceId, { locked: true, active: false });
         }
       }
     });
